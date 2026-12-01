@@ -1,0 +1,388 @@
+:root {
+  --bg: #232323;
+  --panel: #2c2c2c;
+  --fg: #e6e6e6;
+  --muted: #8f8f8f;
+  --line: #3d3d3d;
+  --accent: #2d8ceb;
+  --accent2: #1f6fbf;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  font-size: 12px;
+  width: 100%;
+  overflow-x: hidden;
+  /* 不要用 user-select:none —— CEP 内核里它会连带禁掉输入框的输入法支持，
+     导致中文打不进去。改成只对非输入区域禁用选择。 */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* 输入控件必须允许选择和输入，否则中文输入法（IME）无法工作 */
+textarea,
+input,
+select,
+option {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  cursor: text;
+}
+select, option { cursor: pointer; }
+
+/* 只把界面装饰性文字设为不可选 */
+.docinfo, .selhint, .field > label, .tip, .hint, .foot, .cap, .row.small {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wrap {
+  padding: 10px 10px 14px 10px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.docinfo {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 8px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docinfo.ok { color: #9fd8a0; }
+
+.selhint {
+  background: #2a2a2a;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin: -4px 0 10px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.selhint.on {
+  background: #1f3324;
+  border-color: #2f5a3a;
+  color: #8fdc9a;
+}
+
+.tip {
+  color: #7d9bb3;
+  font-size: 10px;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.charcount {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 3px;
+  min-height: 13px;
+}
+
+.imerow { margin-bottom: 5px; }
+
+button.cta2 {
+  width: 100%;
+  background: #2f6f4a;
+  border: 1px solid #3d8a5e;
+  color: #e8f6ec;
+  padding: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button.cta2:hover { background: #3a8459; }
+button.cta2:active { background: #285f3f; }
+
+button.mini2 {
+  width: 100%;
+  background: #333;
+  border: 1px solid #444;
+  color: #cfcfcf;
+  padding: 5px;
+  font-size: 11px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+button.mini2:hover { background: #3d3d3d; }
+
+/* ---- 气泡样式选择 ---- */
+.stylerow {
+  display: flex;
+  gap: 8px;
+}
+.styleBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #1b1b1b;
+  cursor: pointer;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg);
+}
+.styleBtn:hover { border-color: #555; }
+.styleBtn.active {
+  border-color: var(--accent);
+  background: #1c2a38;
+}
+.styleBtn input { display: none; }
+.styleBtn em {
+  display: block;
+  font-style: normal;
+  font-size: 9px;
+  color: var(--muted);
+}
+.styleBtn.active em { color: #8fc0e8; }
+
+.sw {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex: 0 0 20px;
+}
+.swBlack {
+  background: #141313;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px #555;
+}
+.swWhite {
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 0 0 0 1px #555;
+}
+
+/* ---- 不透明度滑杆 ---- */
+input[type="range"] {
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  outline: none;
+  margin: 4px 0 2px 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #1b1b1b;
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: #3a3a3a;
+  border-radius: 3px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #1b1b1b;
+  cursor: pointer;
+}
+input[type="range"]:focus { outline: none; }
+
+.val {
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.lblrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+/* ---- 不透明度：按钮 + 输入框（CEP 内核里 range 滑杆渲染不出来）---- */
+.oprow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.opbtn {
+  min-width: 0;
+  padding: 5px 0;
+  font-size: 11px;
+  border-radius: 3px;
+  background: #2a2a2a;
+  border: 1px solid #3d3d3d;
+  color: #bbb;
+  cursor: pointer;
+}
+.opbtn:hover { background: #333; }
+.opbtn.active {
+  background: var(--accent);
+  border-color: var(--accent2);
+  color: #fff;
+  font-weight: bold;
+}
+.opcustom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.opinput {
+  width: 46px;
+  flex: 0 0 46px;
+  text-align: center;
+  padding: 4px 2px;
+}
+.opunit {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.row.four > input { flex: 1; min-width: 0; }
+.row.small.four span { flex: 1; }
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.grid2 .cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.grid2 .cap {
+  font-size: 10px;
+  color: var(--muted);
+}
+.grid2 input { width: 100%; }
+
+.field { margin-bottom: 10px; }
+.field > label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+textarea, input[type="text"], select {
+  width: 100%;
+  background: #1b1b1b;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--fg);
+  padding: 5px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  /* 输入法相关：不要禁用 IME */
+  -webkit-ime-mode: active;
+  ime-mode: active;
+  -webkit-user-modify: read-write;
+  user-modify: read-write;
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+textarea { resize: vertical; line-height: 1.5; }
+
+textarea:focus, input[type="text"]:focus, select:focus {
+  border-color: var(--accent);
+}
+
+.row { display: flex; gap: 6px; align-items: center; }
+.row.small { margin-top: 2px; }
+.row.small span { flex: 1; text-align: center; font-size: 10px; }
+.grow { flex: 1; }
+.muted { color: var(--muted); }
+
+button {
+  background: #3a3a3a;
+  border: 1px solid #4a4a4a;
+  color: var(--fg);
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+button:hover { background: #454545; }
+button:active { background: #333; }
+
+button.mini { padding: 5px 8px; font-size: 11px; }
+
+button.primary {
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent2);
+  color: #fff;
+  font-weight: bold;
+  padding: 9px;
+  font-size: 13px;
+  margin-top: 4px;
+}
+button.primary:hover { background: #3a9bf5; }
+button.primary:disabled { background: #3a3a3a; color: #777; border-color: #444; cursor: default; }
+
+.checkrow { margin-bottom: 8px; }
+.chk { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--fg); }
+.chk input { margin: 0; }
+
+.hint {
+  color: #b98b3a;
+  font-size: 11px;
+  margin-top: 4px;
+  line-height: 1.4;
+  min-height: 0;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 11px;
+  min-height: 16px;
+  line-height: 1.5;
+  color: #9fd8a0;
+  word-break: break-all;
+}
+.status.err { color: #e88; }
+
+.foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.5;
+}

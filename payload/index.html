@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <title>文字涂鸦块</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="docinfo" id="docinfo">未打开文档</div>
+    <div class="selhint" id="selHint">○ 没有选区</div>
+
+    <div class="field">
+      <label>形状</label>
+      <select id="shapeMode">
+        <option value="auto">自动 —— 有选区就用选区，没有就随机生成</option>
+        <option value="selection">只用我画的选区</option>
+        <option value="random">总是随机生成</option>
+      </select>
+      <div class="tip">用套索 / 钢笔 / 形状随便画个圈，点生成即可按你的形状来</div>
+    </div>
+
+    <div class="field">
+      <label>文字（一行一句，可回车换行）</label>
+
+      <div class="imerow">
+        <button id="psInput" class="cta2">✍ 在 Photoshop 里输入文字（推荐）</button>
+      </div>
+      <div class="imerow">
+        <button id="readLayer" class="mini2">↙ 从当前文字图层读取</button>
+      </div>
+
+      <textarea id="lines" rows="3" placeholder="嗯嗯&#10;，呜…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      <div class="charcount" id="charCount"></div>
+      <div class="tip">
+        <b>打不了中文？</b>点上面那个「在 Photoshop 里输入文字」——
+        会弹出 PS 原生输入框，中文输入法完全正常，打完自动回填到下面。
+      </div>
+    </div>
+
+    <div class="field">
+      <label>气泡样式</label>
+      <div class="stylerow">
+        <label class="styleBtn active" id="styleBlack">
+          <input type="radio" name="bubbleStyle" value="black" checked />
+          <span class="sw swBlack"></span>
+          <span>黑气泡<em>白边 白字</em></span>
+        </label>
+        <label class="styleBtn" id="styleWhite">
+          <input type="radio" name="bubbleStyle" value="white" />
+          <span class="sw swWhite"></span>
+          <span>白气泡<em>黑边 黑字</em></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>气泡不透明度</label>
+      <div class="oprow">
+        <button class="opbtn active" data-op="100">100</button>
+        <button class="opbtn" data-op="85">85</button>
+        <button class="opbtn" data-op="70">70</button>
+        <button class="opbtn" data-op="50">50</button>
+      </div>
+      <div class="opcustom">
+        <span>自定义</span>
+        <input id="fillOpacity" type="text" value="100" class="opinput" />
+        <span class="opunit">%</span>
+      </div>
+      <div class="tip">只影响气泡底色，边框和文字始终不透明</div>
+    </div>
+
+    <div class="field">
+      <label>字体</label>
+      <div class="row">
+        <select id="font" class="grow"></select>
+        <button id="refreshFont" class="mini" title="重新扫描系统字体">刷新</button>
+      </div>
+      <div class="hint" id="fontHint"></div>
+    </div>
+
+    <div class="field">
+      <label>参数</label>
+      <div class="grid2">
+        <div class="cell"><span class="cap">字号</span><input id="size" type="text" value="170" /></div>
+        <div class="cell"><span class="cap">描边</span><input id="strokeW" type="text" value="16" /></div>
+        <div class="cell"><span class="cap">歪斜</span><input id="tilt" type="text" value="9" /></div>
+        <div class="cell"><span class="cap">整块旋转</span><input id="blockTilt" type="text" value="8" /></div>
+      </div>
+    </div>
+
+    <div class="row checkrow">
+      <label class="chk"><input id="doodles" type="checkbox" checked /> <span>撒小爱心 / 圆点</span></label>
+    </div>
+
+    <button id="go" class="primary">生成涂鸦块</button>
+    <div class="status" id="status"></div>
+
+    <div class="foot">
+      <span class="muted">
+        <b>用自己画的形状：</b>先用套索工具随手画一圈（画得丑反而更好看），
+        再点生成。<br>
+        每行字会自动错开、随机歪斜。
+      </span>
+    </div>
+  </div>
+
+  <script src="js/CSInterface.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+
+</html>
